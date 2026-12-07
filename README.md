@@ -45,10 +45,10 @@ You can add up to 5 models to Speed Dial and switch between them directly in you
 
 This section is currently under development
 
-### 4. 🤝 Contributing
+## 4. 🤝 Contributing
 Contributions are always welcome!
 
 Feel free to submit issues, suggestions, and pull requests
 
-### 5. 📄 License
+## 5. 📄 License
 MIT License
