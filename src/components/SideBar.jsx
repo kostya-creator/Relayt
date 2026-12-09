@@ -34,7 +34,7 @@ const SideBar = ({ isOpen, setIsSidebarOpen, setIsPanelOpen }) => {
                         initial={{ x: "-100%" }}
                         animate={{ x: 0 }}
                         exit={{ x: "-100%" }}
-                        transition={{ duration: 0.5, ease: [0.4, 1, 0.2, 1] }}
+                        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                         className="relative w-64 h-full bg-background/70 backdrop-blur-xs border-r border-border p-3 flex flex-col z-10"
                     >
                         {/*SideBar logo and top padding (Header)*/}
