@@ -29,7 +29,7 @@ const Chat = ({ setIsSidebarOpen }) => {
 
                 <div className="flex flex-col items-center justify-center gap-3">
                     <div className="flex justify-center items-center pointer-events-none">
-                        <h1 className="text-[50px] md:text-[70px] max-w-100 md:max-w-200 leading-14 font-medium text-center text-text">How are you <span className="text-accent">toda<span className="tracking-[4.5px]">y</span><span className="text-[36px] md:text-[70px] text-text italic font-light">?</span></span></h1>
+                        <h1 className="text-[40px] md:text-[70px] max-w-120 md:max-w-200 leading-12 font-medium text-center text-text">How are you <span className="text-accent">toda<span className="tracking-[4.5px]">y</span><span className="text-[40px] md:text-[70px] text-text italic font-light">?</span></span></h1>
                     </div>
                 </div>
 
