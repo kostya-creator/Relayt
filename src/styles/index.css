@@ -7,10 +7,30 @@
   --color-accent: #ff4e00;
   --color-accent-hover: #fd631f;
   --color-text: #d9d9d9;
-  --color-secondary: #232323;
+  --color-secondary: #000;
   --color-secondary-hover: #2f2f2f;
   --color-background: #000;
   --color-border: #3d3d3d;
+}
+
+:root[data-theme="dark"] {
+  --color-accent: #ff4e00;
+  --color-accent-hover: #fd631f;
+  --color-text: #d9d9d9;
+  --color-secondary: #000;
+  --color-secondary-hover: #2f2f2f;
+  --color-background: #000;
+  --color-border: #3d3d3d;
+}
+
+:root[data-theme="light"] {
+  --color-accent: #ff4e00;
+  --color-accent-hover: #fd631f;
+  --color-text: #141414;
+  --color-secondary: #000;
+  --color-secondary-hover: #e5e5e5;
+  --color-background: #ffffff;
+  --color-border: #d4d4d4;
 }
 
 .material-symbols-outlined {

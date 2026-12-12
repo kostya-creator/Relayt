@@ -1,10 +1,13 @@
-
 import { AnimatePresence, motion } from 'motion/react'
 import { useNavigate } from 'react-router-dom'
+import { useAppearance } from "../context/AppearaceContext";
 
 const SideBar = ({ isOpen, setIsSidebarOpen, setIsPanelOpen }) => {
 
+    const { refuseGlass } = useAppearance();
     const navigate = useNavigate()
+    const surfaceClass = refuseGlass ? "bg-background" : "bg-background/70 backdrop-blur-xs";
+    const backgroundClass = refuseGlass ? "bg-background/50" : "bg-background/50 backdrop-blur-xs";
 
     const handleSettingsClick = () => {
         setIsSidebarOpen(false)
@@ -27,7 +30,7 @@ const SideBar = ({ isOpen, setIsSidebarOpen, setIsPanelOpen }) => {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.25 }}
-                        className="absolute inset-0 bg-background/50 backdrop-blur-xs z-0" 
+                        className={`${backgroundClass} absolute inset-0 z-0`}
                     />
 
                     <motion.div
@@ -35,7 +38,7 @@ const SideBar = ({ isOpen, setIsSidebarOpen, setIsPanelOpen }) => {
                         animate={{ x: 0 }}
                         exit={{ x: "-100%" }}
                         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                        className="relative w-64 h-full bg-background/70 backdrop-blur-xs border-r border-border p-3 flex flex-col z-10"
+                        className={`${surfaceClass} relative w-64 h-full border-r border-border p-3 flex flex-col z-10`}
                     >
                         {/*SideBar logo and top padding (Header)*/}
                         <header className="flex items-center justify-between">
