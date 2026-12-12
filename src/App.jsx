@@ -1,15 +1,11 @@
 import { useState, useEffect } from "react"
 import { BrowserRouter, Route, Routes } from "react-router-dom"
-import { AppearanceProvider } from "./context/AppearaceContext";
+import { AppearanceProvider } from "./context/AppearanceContext";
 
 import Chat from "./components/Chat"
 import SideBar from "./components/SideBar"
 import Settings from "./components/settings/Settings"
 import Panel from "./components/settings/panel/Panel"
-
-
-import { useRefuseGlass } from "./hooks/useRefuseGlass"
-import { useTheme } from "./hooks/useTheme"
 
 const App = () => {
 

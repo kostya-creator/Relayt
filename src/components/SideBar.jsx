@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useNavigate } from 'react-router-dom'
-import { useAppearance } from "../context/AppearaceContext";
+import { useAppearance } from "../context/AppearanceContext";
 
 const SideBar = ({ isOpen, setIsSidebarOpen, setIsPanelOpen }) => {
 

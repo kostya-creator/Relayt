@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react"
 import { AnimatePresence, motion } from 'motion/react'
-import { useAppearance } from "../../../context/AppearaceContext";
+import { useAppearance } from "../../../context/AppearanceContext";
 
 import General from "./General"
 import Appearance from "./Appearance"

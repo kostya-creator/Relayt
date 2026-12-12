@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom"
-import { useAppearance } from "../../context/AppearaceContext";
+import { useAppearance } from "../../context/AppearanceContext";
 import GithubIcon  from "../../assets/github-icon.png"
 
 const Settings = () => {

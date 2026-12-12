@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from 'motion/react'
-import { useAppearance } from "../../../context/AppearaceContext";
+import { useAppearance } from "../../../context/AppearanceContext";
 
 const Appearance = () => {
 
@@ -53,7 +53,7 @@ const Appearance = () => {
                 </div>
                 <div className="text-text flex justify-between items-center border border-border rounded-2xl h-10 pl-2 pr-1">                                         
                     <p className="">Refuse glass effect</p>                                                        
-                    <button onClick={() => setShowList("glass")} className="flex justify-center items-center hover:bg-secondary-hover cursor-pointer active:bg-secondary-hover rounded-xl w-14 h-8 relative"><span className="material-symbols-outlined text-[18px]!">keyboard_arrow_down</span>{refuseGlass ? "Off" : "On"}</button>
+                    <button onClick={() => setShowList("glass")} className="flex justify-center items-center hover:bg-secondary-hover cursor-pointer active:bg-secondary-hover rounded-xl w-14 h-8 relative"><span className="material-symbols-outlined text-[18px]!">keyboard_arrow_down</span>{refuseGlass ? "On" : "Off"}</button>
 
                     <AnimatePresence> 
                         {ShowList === "glass" && (
@@ -65,8 +65,8 @@ const Appearance = () => {
                             exit={{ opacity: 0, scale: 0 }}
                             transition={{ duration: 0.5, ease: [0.4, 1, 0.2, 1] }}>
                                 
-                                <button onClick={() => { setShowList(""), setRefuseGlass(false) }} className="cursor-pointer bg-background border border-border w-20 h-10 rounded-t-2xl ">On</button>
-                                <button onClick={() => { setShowList(""), setRefuseGlass(true) }} className="cursor-pointer bg-background border border-border w-20 h-10 rounded-b-2xl ">Off</button>                           
+                                <button onClick={() => { setShowList(""), setRefuseGlass(true) }} className="cursor-pointer bg-background border border-border w-20 h-10 rounded-t-2xl ">On</button>
+                                <button onClick={() => { setShowList(""), setRefuseGlass(false) }} className="cursor-pointer bg-background border border-border w-20 h-10 rounded-b-2xl ">Off</button>                           
                             </motion.div>
                         )}
                     </AnimatePresence> 
