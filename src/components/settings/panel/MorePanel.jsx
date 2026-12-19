@@ -10,7 +10,7 @@ const MorePanel = () => {
                 <h3 className="text-text font-light text-xl">Github & Help</h3>
             </div>
 
-            <div className="text-text flex justify-between items-center border border-border rounded-t-2xl h-12 pl-2 pr-1">                                         
+            <div className="text-text flex justify-between items-center border-t border-x border-border rounded-t-2xl h-12 pl-2 pr-1">                                         
                 <p>Check Github issues</p>                                                        
                 <a href="https://github.com/kostya-creator/Relayt/issues" className="flex justify-center items-center hover:bg-secondary-hover cursor-pointer active:bg-secondary-hover rounded-xl w-14 h-8">Open</a> 
             </div>
@@ -20,7 +20,7 @@ const MorePanel = () => {
                 <a href="https://donatty.com/Relayt" className="flex justify-center items-center hover:bg-secondary-hover cursor-pointer active:bg-secondary-hover rounded-xl w-14 h-8">Open</a> 
             </div>
         
-            <div className="text-text flex justify-between items-center border border-border rounded-b-2xl h-12 pl-2 pr-1">                                         
+            <div className="text-text flex justify-between items-center border-b border-x border-border rounded-b-2xl h-12 pl-2 pr-1">                                         
                 <p>Check Github page</p>                                                        
                 <a href="https://github.com/kostya-creator/Relayt/" className="flex justify-center items-center hover:bg-secondary-hover cursor-pointer active:bg-secondary-hover rounded-xl w-14 h-8">Open</a> 
             </div>

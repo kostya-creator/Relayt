@@ -14,7 +14,7 @@ const AppearancePanel = () => {
                 <div className="flex justify-center">
                     <p className="text-text text-xl font-light">Customization</p>
                 </div>
-                <div className="text-text flex justify-between items-center border border-border rounded-t-2xl h-12 pl-2 pr-1">                                         
+                <div className="text-text flex justify-between items-center border-t border-x border-border rounded-t-2xl h-12 pl-2 pr-1">                                         
                     <p className="">Choose your theme</p>                                                        
                     <button onClick={() => setShowList("theme")} className="flex justify-center items-center hover:bg-secondary-hover cursor-pointer active:bg-secondary-hover rounded-xl w-16 h-8 relative"><span className="material-symbols-outlined text-[18px]!">keyboard_arrow_down</span>{theme === "dark" ? "Dark" : "Light"}</button>
 
@@ -45,7 +45,7 @@ const AppearancePanel = () => {
             </div>
 
             <div className="">
-                <div className="text-text flex justify-between items-center border border-border rounded-b-2xl h-12 pl-2 pr-1">                                         
+                <div className="text-text flex justify-between items-center border-x border-b border-border rounded-b-2xl h-12 pl-2 pr-1">                                         
                     <p className="">Refuse glass effect</p>                                                        
                     <button onClick={() => setShowList("glass")} className="flex justify-center items-center hover:bg-secondary-hover cursor-pointer active:bg-secondary-hover rounded-xl w-14 h-8 relative"><span className="material-symbols-outlined text-[18px]!">keyboard_arrow_down</span>{refuseGlass ? "On" : "Off"}</button>
 

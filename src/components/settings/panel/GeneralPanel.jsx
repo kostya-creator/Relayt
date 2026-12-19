@@ -50,7 +50,7 @@ const GeneralPanel = () => {
                     <h2 className="text-text text-xl font-light">AI</h2> 
                 </div>
 
-                <div className="text-text flex justify-between items-center border border-border rounded-t-2xl h-12 pl-2 pr-1">                                         
+                <div className="text-text flex justify-between items-center border-x border-t border-border rounded-t-2xl h-12 pl-2 pr-1">                                         
                     <p className="">Choose your api provider</p>                                                        
                     <button className="flex justify-center items-center hover:bg-secondary-hover cursor-pointer active:bg-secondary-hover rounded-xl w-20 h-8"><span className="material-symbols-outlined text-[18px]!">keyboard_arrow_down</span>Select</button>
                 </div>
@@ -62,7 +62,7 @@ const GeneralPanel = () => {
                 </div>
 
                 <div className="text-text max-h-full max-w-full items-center flex-1 justify-start">             
-                    <div className="border border-border flex items-center w-full px-3 h-12 rounded-b-2xl">
+                    <div className="border-x border-b border-border flex items-center w-full px-3 h-12 rounded-b-2xl">
                         <input type="text" className="h-10 w-full" placeholder="Past link to your model..."/>
                     </div>
                 </div>
@@ -75,7 +75,7 @@ const GeneralPanel = () => {
             
                 <div className="max-h-full max-w-full items-center flex-1 justify-start">
                     
-                    <div className="text-text flex justify-between items-center border border-border rounded-t-2xl h-12 pl-2 pr-1">                                                                                       
+                    <div className="text-text flex justify-between items-center border-x border-t border-border rounded-t-2xl h-12 pl-2 pr-1">                                                                                       
                         <p className="">Choose your web search provider</p>                          
                         <button className="text-text flex justify-center items-center hover:bg-secondary-hover cursor-pointer active:bg-secondary-hover rounded-xl w-20 h-8"><span className="material-symbols-outlined text-[18px]!">keyboard_arrow_down</span>Select</button>
                     </div>
@@ -104,7 +104,7 @@ const GeneralPanel = () => {
                 </div>
             
                 <div className="max-h-full max-w-full items-center flex-1 justify-start">
-                    <div className="text-text border border-border rounded-t-2xl w-full px-3 h-12 flex items-center">
+                    <div className="text-text border-x border-t border-border rounded-t-2xl w-full px-3 h-12 flex items-center">
                         <input type="text" className="h-10 w-full" placeholder="Give instruction for your ai assistant..."/>
                     </div>
 
