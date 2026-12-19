@@ -4,7 +4,7 @@ import { AppearanceProvider } from "./context/AppearanceContext";
 
 import Chat from "./components/Chat"
 import SideBar from "./components/SideBar"
-import Settings from "./components/settings/Settings"
+import Settings from "./components/settings/page/Settings"
 import Panel from "./components/settings/panel/Panel"
 
 const App = () => {

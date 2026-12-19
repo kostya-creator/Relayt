@@ -8,9 +8,9 @@ const Chat = ({ setIsSidebarOpen }) => {
     const [message, setMessage] = useState ('')
 
     return (
-        <div className="h-dvh relative w-full p-5 flex justify-center">
+        <div className="h-dvh relative w-full p-1 flex justify-center">
 
-            <header className="flex justify-between items-center absolute left-5 right-5 top-5 z-5">
+            <header className="flex justify-between items-center absolute left-2.5 right-2.5 top-2.5 z-5">
                 <button onClick={() => setIsSidebarOpen(true)} className="active:bg-secondary-hover hover:bg-secondary-hover cursor-pointer transition-all rounded-full h-10 w-10 flex items-center justify-center">
                     <span className="material-symbols-outlined text-text">menu_open</span>
                 </button>
@@ -33,7 +33,7 @@ const Chat = ({ setIsSidebarOpen }) => {
                     </div>
                 </div>
 
-                <div className="fixed bottom-5 left-5 right-5 xl:static xl:w-full">
+                <div className="fixed bottom-2.5 left-2.5 right-2.5 xl:static xl:w-full">
 
                     <div className="flex items-center justify-center sm:text-[18px] md:text-[20px]">
                         <div className="xl:hidden bg-background rounded-3xl border border-border m-2 px-3 py-1">
@@ -46,7 +46,7 @@ const Chat = ({ setIsSidebarOpen }) => {
                             <button className="cursor-pointer flex items-center justify-center hover:bg-secondary-hover active:bg-secondary-hover transition-all rounded-full w-9 h-9">
                                 <span className="material-symbols-outlined text-text">add</span>
                             </button>
-                            <input value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Ask anything..." className="flex-1 min-w-0 text-[18px] bg-background text-center md:text-left"/>
+                            <input value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Ask anything..." className="text-text flex-1 min-w-0 text-[18px] bg-background text-center md:text-left"/>
 
                             <div className="hidden md:block">
                                 <button className="flex items-center justify-center hover:bg-secondary-hover  h-10 w-26 rounded-full gap-1 cursor-pointer transition-all">

@@ -16,14 +16,10 @@ a {
 
 button {
   font-family: 'Roboto', sans-serif;
-  color: var(--color-text);
-  margin: 0;
-  padding: 0;
 }
 
 input {
   font-family: 'Roboto', sans-serif;
-  color: var(--color-text);
   margin: 0;
   padding: 0;
   border: none;

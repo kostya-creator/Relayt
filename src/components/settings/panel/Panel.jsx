@@ -2,10 +2,10 @@ import { useState, useRef, useEffect } from "react"
 import { AnimatePresence, motion } from 'motion/react'
 import { useAppearance } from "../../../context/AppearanceContext";
 
-import General from "./General"
-import Appearance from "./Appearance"
-import Sync from "./Sync"
-import More from "./More"
+import GeneralPanel from "./GeneralPanel"
+import AppearancePanel from "./AppearancePanel"
+import SyncPanel from "./SyncPanel"
+import MorePanel from "./MorePanel"
 
 const Panel = ({isPanelOpen, setIsPanelOpen}) => {
   
@@ -75,19 +75,19 @@ const Panel = ({isPanelOpen, setIsPanelOpen}) => {
                         <div onScroll={handlePanelScroll} className="flex-1 min-h-0 overflow-y-auto scrollbar-none mask-[linear-gradient(to_bottom,transparent_0px,black_28px,black_calc(100%-28px),transparent_100%)]">
                             
                             {ActiveTab === "general" && (
-                                <General></General>
+                                <GeneralPanel></GeneralPanel>
                             )}
 
                             {ActiveTab === "appearance" && (
-                               <Appearance></Appearance> 
+                               <AppearancePanel></AppearancePanel> 
                             )}
 
                             {ActiveTab === "sync" && (
-                                <Sync></Sync>
+                                <SyncPanel></SyncPanel>
                             )}
 
                             {ActiveTab === "more" && (
-                                <More></More>
+                                <MorePanel></MorePanel>
                             )}
 
                         </div>
@@ -109,7 +109,7 @@ const Panel = ({isPanelOpen, setIsPanelOpen}) => {
                                 onClick={() => {setIsPanelOpen(false), setActiveTab("general")}}
                                 className="bg-accent cursor-pointer hover:bg-accent-hover active:bg-accent-hover w-12 h-12 xl:w-14 xl:h-14 rounded-xl flex items-center justify-center transition-all"
                             >
-                                <span className="material-symbols-outlined text-[26px]! xl:text-[34px]!">
+                                <span className="text-text material-symbols-outlined text-[26px]! xl:text-[34px]!">
                                     close
                                 </span>
                             </button>

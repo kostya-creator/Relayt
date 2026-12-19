@@ -1,5 +1,5 @@
 
-const Sync = () => {
+const SyncPanel = () => {
     
     return (
         <div className="max-w-full py-6 p-4 flex justify-center">
@@ -8,4 +8,4 @@ const Sync = () => {
     )
 }
 
-export default Sync
+export default SyncPanel
