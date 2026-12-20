@@ -1,11 +1,12 @@
 import { useState } from "react"
 import { AnimatePresence, motion } from 'motion/react'
 
+import { useSidebar } from "../context/SidebarContext"
 
+const Chat = () => {
 
-const Chat = ({ setIsSidebarOpen }) => {
-
-    const [message, setMessage] = useState ('')
+    const { setIsSidebarOpen } = useSidebar();
+    const [message, setMessage] = useState ('');
 
     return (
         <div className="h-dvh relative w-full p-1 flex justify-center">

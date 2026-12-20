@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from 'motion/react'
 import { useAppearance } from "../../../context/AppearanceContext";
+import { useSettings } from "../../../context/SettingsContext";
 
 const AppearancePanel = () => {
-
-    const [ShowList, setShowList] = useState("");
+   
     const { theme, setTheme, refuseGlass, setRefuseGlass, accentColor, setAccentColor } = useAppearance();
+    const { ShowList, setShowList} = useSettings();
 
     return (
 

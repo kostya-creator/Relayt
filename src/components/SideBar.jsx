@@ -1,9 +1,12 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useNavigate } from 'react-router-dom'
+
 import { useAppearance } from "../context/AppearanceContext";
+import { useSidebar } from '../context/SidebarContext';
 
-const SideBar = ({ isOpen, setIsSidebarOpen, setIsPanelOpen }) => {
+const SideBar = () => {
 
+    const { setIsSidebarOpen, isSidebarOpen, setIsPanelOpen} = useSidebar();
     const { refuseGlass } = useAppearance();
     const navigate = useNavigate()
     const surfaceClass = refuseGlass ? "bg-background" : "bg-background/70 backdrop-blur-xs";
@@ -21,7 +24,7 @@ const SideBar = ({ isOpen, setIsSidebarOpen, setIsPanelOpen }) => {
     return (
         <>
             <AnimatePresence>
-                {isOpen && (
+                {isSidebarOpen && (
                 <aside className="fixed inset-0 h-dvh z-10">
                 
                     <motion.div 
@@ -55,9 +58,9 @@ const SideBar = ({ isOpen, setIsSidebarOpen, setIsPanelOpen }) => {
                         </div>
 
                         <div className="flex justify-between items-center z-15 mt-auto">
-                            <div onClick={() => setIsSidebarOpen(false)} className="bg-accent hover:bg-accent-hover active:bg-accent-hover w-12 h-12 rounded-full flex items-center justify-center transition-all cursor-pointer">
+                            <button onClick={() => setIsSidebarOpen(false)} className="bg-accent hover:bg-accent-hover active:bg-accent-hover w-12 h-12 rounded-full flex items-center justify-center transition-all cursor-pointer">
                                 <span className="material-symbols-outlined text-[18px] text-text">chat_add_on</span>
-                            </div>
+                            </button>
                             <button onClick={handleSettingsClick} className="cursor-pointer active:bg-secondary-hover hover:bg-secondary-hover w-12 h-12 rounded-full flex items-center justify-center transition-all">
                                 <span className="material-symbols-outlined text-[18px] text-text">settings</span>
                             </button>

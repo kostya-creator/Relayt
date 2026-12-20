@@ -1,10 +1,10 @@
-import { useState } from 'react'
 import { useAppearance } from "../../../context/AppearanceContext";
+import { useSettings } from '../../../context/SettingsContext';
 import { AnimatePresence, motion } from 'motion/react';
 
 const ApperancePage = () => {
 
-    const [ShowList, setShowList] = useState("");
+    const { ShowList, setShowList } = useSettings();
     const { theme, setTheme, refuseGlass, setRefuseGlass, accentColor, setAccentColor } = useAppearance();
 
     return (

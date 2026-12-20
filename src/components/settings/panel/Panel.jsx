@@ -1,17 +1,21 @@
 import { useState, useRef, useEffect } from "react"
 import { AnimatePresence, motion } from 'motion/react'
+
 import { useAppearance } from "../../../context/AppearanceContext";
+import { useSidebar } from "../../../context/SidebarContext";
 
 import GeneralPanel from "./GeneralPanel"
 import AppearancePanel from "./AppearancePanel"
 import SyncPanel from "./SyncPanel"
 import MorePanel from "./MorePanel"
 
-const Panel = ({isPanelOpen, setIsPanelOpen}) => {
+const Panel = () => {
   
     const [ActiveTab, setActiveTab] = useState("general");
     const [showCloseButton, setShowCloseButton] = useState(true);
     const lastScrollTop = useRef(0);
+
+    const { isPanelOpen, setIsPanelOpen } = useSidebar();
     const { refuseGlass } = useAppearance();
     const surfaceClass = refuseGlass ? "bg-background" : "bg-background/70 backdrop-blur-xs";
     const backgroundClass = refuseGlass ? "bg-background/50" : "bg-background/50 backdrop-blur-xs";
