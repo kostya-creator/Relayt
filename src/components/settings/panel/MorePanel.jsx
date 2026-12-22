@@ -28,7 +28,7 @@ const MorePanel = () => {
         </div>
 
         <div className="flex justify-center absolute bottom-4 left-4 right-4 mb-1">
-            <p className="text-text">Relayt 0.0.10 / MIT License / Made with ❤️ by @kostya_creator</p>
+            <p className="text-text">Relayt 0.1.0 / MIT License / Made with ❤️ by @kostya_creator</p>
         </div>
 
     </div> 
