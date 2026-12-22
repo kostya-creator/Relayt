@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { AnimatePresence, motion } from 'motion/react'
 import { useAppearance } from "../../../context/AppearanceContext";
 import { useSettings } from "../../../context/SettingsContext";
