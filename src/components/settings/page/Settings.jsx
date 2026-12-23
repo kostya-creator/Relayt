@@ -31,7 +31,7 @@ const Settings = () => {
                         <MorePage></MorePage>                        
 
                         <div className="text-[16px] mt-10 flex items-center justify-center">
-                            <p className="text-text text-center font-normal">Relayt 0.1.0 / MIT License <br /> Made with ❤️ by @kostya_creator</p>
+                            <p className="text-text text-center font-normal">Relayt 0.1.1 / MIT License <br /> Made with ❤️ by @kostya_creator</p>
                         </div>
                     </main>
                 </div>
