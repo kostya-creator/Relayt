@@ -9,7 +9,7 @@ import { useChatScroll } from "../hooks/useChatScroll";
 
 const Chat = () => {
 
-    const { input, setInput, messages, setMessages, isListOpen, setIsListOpen, handleAddClick, handleSend } = useChat();
+    const { input, setInput, messages, isListOpen, setIsListOpen, handleAddClick, handleSend } = useChat();
     const { setIsSidebarOpen } = useSidebar();
     const { refuseGlass } = useAppearance();
 
@@ -45,7 +45,7 @@ const Chat = () => {
                         </div>
                     </div>
                 ) : (
-                    <div ref={chatRef} className="w-full max-w-200 flex-1 overflow-y-auto px-2 pt-20 md:pt-16 pb-32 flex flex-col gap-3 scrollbar-none mask-[linear-gradient(to_bottom,transparent_0px,black_100px,black_calc(100%-100px),transparent_100%)]">                       
+                    <div ref={chatRef} className="w-full max-w-200 flex-1 overflow-y-auto px-2 pt-20 md:pt-16 pb-32 flex flex-col gap-3 scrollbar-none mask-[linear-gradient(to_bottom,transparent_0px,black_100px,black_calc(100%-100px),transparent_100%)] md:mask-[linear-gradient(to_bottom,transparent_0px,black_30px,black_calc(100%-30px),transparent_100%)]">                       
                         {messages.map((msg) => {
 
                             const isShort = msg.content.trim().length <= 1;
@@ -64,7 +64,7 @@ const Chat = () => {
                     </div>
                 )}
 
-                <div className={messages.length === 0 ? "fixed bottom-5 xl:bottom-2.5 left-2.5 right-2.5 xl:static xl:w-full" : "fixed bottom-5 left-2.5 right-2.5 xl:w-full"}>
+                <div className={messages.length === 0 ? "fixed bottom-5 xl:bottom-2.5 left-2.5 right-2.5 xl:static xl:w-full" : "fixed bottom-5 xl:bottom-2.5 left-2.5 xl:left-0.5 right-2.5 xl:w-full"}>
                     <div className="flex items-center justify-center md:text-[18px]">
                         <div className={`${surfaceClass} xl:hidden rounded-3xl border border-border m-2 px-3 py-1`}>
                             <p className="font-normal text-text">$0.00 / $0.00</p>

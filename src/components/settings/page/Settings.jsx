@@ -16,12 +16,12 @@ const Settings = () => {
         <div>
             <div className="md:hidden">
                 <div className="mx-2 mb-4">
-                    <header className={`${surfaceClass} w-full h-14 flex fixed z-10 top-0 left-0 border-b border-border items-center justify-start`}>
-                        <div className="pl-3">
-                            <button onClick={() => navigate('/')} className="bg-accent text-text rounded-full w-9 h-9 flex items-center justify-center active:bg-accent-hover transition-all">
-                                <span className="material-symbols-outlined">arrow_back</span>
-                            </button>
-                        </div>
+                    <header className="flex fixed z-10 top-2.5 left-2.5 right-2.5 gap-3">                       
+                        <button onClick={() => navigate('/')} className=" shrink-0 bg-accent text-text rounded-full w-12 h-12 flex items-center justify-center active:bg-accent-hover transition-all">
+                            <span className="material-symbols-outlined text-3xl!">arrow_back</span>
+                        </button>
+
+                        <div className={`${surfaceClass} h-12 w-full border border-border rounded-4xl`}></div> 
                     </header>
 
                     <main>                      
