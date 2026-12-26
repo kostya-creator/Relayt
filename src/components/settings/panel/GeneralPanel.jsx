@@ -28,7 +28,7 @@ const GeneralPanel = () => {
                         </div>
 
                         <div className="flex justify-center items-center text-center">
-                            <p className="">Gemeni 3.8 flash</p>
+                            <p className="">Gemini 3.8 flash</p>
                         </div>
                         <div className="flex justify-center items-center">
                             <p className="">google/gemini-3.8-flash</p>

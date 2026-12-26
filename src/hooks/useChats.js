@@ -36,10 +36,12 @@ export const useChats = () => {
     };
 
     const createChat = () => {
-        if (activeChat && activeChat.messages.length === 0) {
-            setActiveChatId(activeChat.id);
+        const existingEmpty = chats.find((chat) => chat.messages.length === 0);
+        if (existingEmpty) {
+            setActiveChatId(existingEmpty.id);
             return;
         }
+
         const id = `chat-${Date.now()}`;
         const newChat = { id, title: "New Chat", messages: [] };
         setChats((prev) => [newChat, ...prev]);

@@ -14,7 +14,7 @@ const ApperancePage = () => {
             </div>
 
             <div className="flex flex-col p-1">
-                <div className="text-[18px] gap-2 w-full font-regular bg-background border border-border rounded-t-[20px] h-14 flex items-center justify-between">
+                <div className="text-[18px] gap-2 w-full font-regular bg-background border border-border rounded-t-[20px] h-14 flex items-center justify-between relative">
                     <div className="flex items-center gap-3 px-2">
                         <span className="text-text material-symbols-outlined text-[24px]!">light_mode</span>
                         <p className="text-text">Theme</p>
@@ -28,7 +28,7 @@ const ApperancePage = () => {
                         {ShowList === "theme" && (
                             <motion.div
 
-                            className="absolute z-5 right-5 flex flex-col items-center justify-center"                   
+                            className="absolute z-5 right-2 flex flex-col items-center justify-center"                   
                             initial={{ opacity: 0, scale: 0 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0 }}
@@ -41,7 +41,7 @@ const ApperancePage = () => {
 
                 </div>
 
-                <div className="text-[18px] gap-2 w-full font-regular bg-background border-x border-b border-border h-14 flex items-center justify-between">
+                <div className="text-[18px] gap-2 w-full font-regular bg-background border-x border-b border-border h-14 flex items-center justify-between relative">
                     <div className="flex items-center gap-3 px-2">
                         <span className="text-text material-symbols-outlined text-[24px]!">blur_off</span>
                         <p className="text-text">Refuse Glass</p>
@@ -56,7 +56,7 @@ const ApperancePage = () => {
                         {ShowList === "glass" && (
                             <motion.div
 
-                            className="absolute z-5 right-5 flex flex-col items-center justify-center"                   
+                            className="absolute z-5 right-2 flex flex-col items-center justify-center"                   
                             initial={{ opacity: 0, scale: 0 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0 }}
