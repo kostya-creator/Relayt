@@ -54,7 +54,7 @@ const Chat = () => {
 
                             return (
                                 <div
-                                    onContextMenu={(e) => openMessageMenu(e, msg.id)}
+                                    onClick={(e) => openMessageMenu(e, msg.id)}
                                     key={msg.id}
                                     className={`${isShort ? "w-12 h-12 rounded-full py-4 flex items-center justify-center" : "rounded-3xl px-4 py-3"} text-text relative ${
                                         msg.role === "user" ? "self-end max-w-[85%] bg-accent" : "self-start border border-border max-w-[85%] bg-background"
@@ -97,7 +97,7 @@ const Chat = () => {
                                         exit={{ opacity: 0, scale: 0 }}
                                         transition={{ duration: 0.5, ease: [0.4, 1, 0.2, 1] }}
                                     >
-                                        <button onClick={() => setIsAddListOpen(false)} className="cursor-pointer bg-background border border-border w-30 h-12 rounded-t-2xl gap-1 p-4 items-center justify-start text-[18px] flex hover:bg-secondary-hover text-text">
+                                        <button onClick={() => setIsAddListOpen(false)} className="cursor-pointer bg-background border-x border-t border-border w-30 h-12 rounded-t-2xl gap-1 p-4 items-center justify-start text-[18px] flex hover:bg-secondary-hover text-text">
                                             <span className="material-symbols-outlined text-2xl!">add_photo_alternate</span>Photos
                                         </button>
                                         <button onClick={() => setIsAddListOpen(false)} className="cursor-pointer bg-background border border-border w-30 h-12 rounded-b-2xl gap-1 p-4 items-center justify-start text-[18px] flex hover:bg-secondary-hover text-text">
@@ -169,14 +169,14 @@ const Chat = () => {
                                 {activeMsg.role === "user" ? (
                                     <button
                                         onClick={closeMessageMenu}
-                                        className="cursor-pointer bg-background border border-border w-26 h-12 rounded-t-2xl gap-1 p-4 items-center justify-start text-[18px] flex hover:bg-secondary-hover text-text"
+                                        className="cursor-pointer bg-background border-x border-t border-border w-26 h-12 rounded-t-2xl gap-1 p-4 items-center justify-start text-[18px] flex hover:bg-secondary-hover text-text"
                                     >
                                         <span className="material-symbols-outlined text-2xl!">edit</span>Edit
                                     </button>
                                 ) : (
                                     <button
                                         onClick={closeMessageMenu}
-                                        className="cursor-pointer bg-background border border-border w-26 h-12 rounded-t-2xl gap-1 p-4 items-center justify-start text-[18px] flex hover:bg-secondary-hover text-text"
+                                        className="cursor-pointer bg-background border-x border-t border-border w-26 h-12 rounded-t-2xl gap-1 p-4 items-center justify-start text-[18px] flex hover:bg-secondary-hover text-text"
                                     >
                                         <span className="material-symbols-outlined text-2xl!">refresh</span>Redo
                                     </button>
