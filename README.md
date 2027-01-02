@@ -33,7 +33,7 @@ You can add up to 5 models to Speed Dial and switch between them directly in you
 - Add an API key from one of the supported providers:
 
   - Tavily
-  - Brave Search API
+  - Jina
   - Serper.dev
   - Exa
 
