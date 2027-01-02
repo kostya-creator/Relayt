@@ -1,4 +1,4 @@
-
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { useSidebar } from "../context/SidebarContext";
 
@@ -6,17 +6,16 @@ import { useAppearance } from "../context/AppearanceContext";
 import { useChat } from "../context/ChatContext";
 import { useChatScroll } from "../hooks/useChatScroll";
 
-
 const Chat = () => {
-
-    const { input, setInput, messages, isListOpen, setIsListOpen, handleAddClick, handleSend } = useChat();
+    const { input, setInput, messages, isAddListOpen, setIsAddListOpen, handleAddClick, handleSend, openMsgId, openMessageMenu, closeMessageMenu, clampedLeft, clampedTop, isNearRightEdge} = useChat();
     const { setIsSidebarOpen } = useSidebar();
     const { refuseGlass } = useAppearance();
 
     const surfaceClass = refuseGlass ? "bg-background" : "bg-background/70 backdrop-blur-xs";
     const headerSurfaceClass = refuseGlass ? "bg-background" : "bg-background/70 backdrop-blur-xs md:bg-none md:backdrop-blur-none";
 
-    const chatRef = useChatScroll(messages.length)
+    const chatRef = useChatScroll(messages.length);
+    const activeMsg = messages.find((m) => m.id === openMsgId);
 
     return (
         <div className="h-dvh relative w-full p-1 flex justify-center">
@@ -45,15 +44,19 @@ const Chat = () => {
                         </div>
                     </div>
                 ) : (
-                    <div ref={chatRef} className="w-full max-w-200 flex-1 overflow-y-auto px-2 pt-20 md:pt-16 pb-32 flex flex-col gap-3 scrollbar-none mask-[linear-gradient(to_bottom,transparent_0px,black_100px,black_calc(100%-100px),transparent_100%)] md:mask-[linear-gradient(to_bottom,transparent_0px,black_30px,black_calc(100%-30px),transparent_100%)]">                       
+                    <div
+                        ref={chatRef}
+                        onScroll={closeMessageMenu}
+                        className="w-full max-w-200 flex-1 overflow-y-auto px-2 pt-20 md:pt-16 pb-32 flex flex-col gap-3 scrollbar-none mask-[linear-gradient(to_bottom,transparent_0px,black_100px,black_calc(100%-100px),transparent_100%)] md:mask-[linear-gradient(to_bottom,transparent_0px,black_30px,black_calc(100%-30px),transparent_100%)]"
+                    >
                         {messages.map((msg) => {
-
                             const isShort = msg.content.trim().length <= 1;
 
                             return (
                                 <div
+                                    onContextMenu={(e) => openMessageMenu(e, msg.id)}
                                     key={msg.id}
-                                    className={`${isShort ? "w-12 h-12 rounded-full py-4 flex items-center justify-center" : "rounded-3xl px-4 py-3"} text-text ${
+                                    className={`${isShort ? "w-12 h-12 rounded-full py-4 flex items-center justify-center" : "rounded-3xl px-4 py-3"} text-text relative ${
                                         msg.role === "user" ? "self-end max-w-[85%] bg-accent" : "self-start border border-border max-w-[85%] bg-background"
                                     }`}
                                 >
@@ -73,12 +76,20 @@ const Chat = () => {
 
                     <div className={`${surfaceClass} flex mx-auto w-full max-w-200 rounded-full justify-between items-center h-14 md:h-15 pl-3 pr-3 border border-border`}>
                         <div className="flex items-center justify-center w-full gap-5 md:gap-3 relative">
-                            <button type="button" onClick={handleAddClick} className="cursor-pointer flex items-center justify-center hover:bg-secondary-hover active:bg-secondary-hover transition-all rounded-full w-9 h-9">
-                                <span className="material-symbols-outlined text-text">add</span>
+                            <button onClick={handleAddClick} className="cursor-pointer flex items-center justify-center hover:bg-secondary-hover active:bg-secondary-hover transition-all rounded-full w-9 h-9">
+                                <AnimatePresence>
+                                    <motion.span
+                                        animate={{ rotate: isAddListOpen ? 45 : 0 }}
+                                        transition={{ duration: 0.3, ease: [0.4, 1, 0.2, 1] }}
+                                        className="material-symbols-outlined text-text"
+                                    >
+                                        add
+                                    </motion.span>
+                                </AnimatePresence>
                             </button>
 
                             <AnimatePresence>
-                                {isListOpen && (
+                                {isAddListOpen && (
                                     <motion.div
                                         className="absolute z-5 left-0 bottom-15 flex flex-col items-center justify-center"
                                         initial={{ opacity: 0, scale: 0 }}
@@ -86,10 +97,10 @@ const Chat = () => {
                                         exit={{ opacity: 0, scale: 0 }}
                                         transition={{ duration: 0.5, ease: [0.4, 1, 0.2, 1] }}
                                     >
-                                        <button onClick={() => setIsListOpen(false)} className="cursor-pointer bg-background border border-border w-30 h-12 rounded-t-2xl gap-1 p-4 items-center justify-start text-[18px] flex hover:bg-secondary-hover text-text">
+                                        <button onClick={() => setIsAddListOpen(false)} className="cursor-pointer bg-background border border-border w-30 h-12 rounded-t-2xl gap-1 p-4 items-center justify-start text-[18px] flex hover:bg-secondary-hover text-text">
                                             <span className="material-symbols-outlined text-2xl!">add_photo_alternate</span>Photos
                                         </button>
-                                        <button onClick={() => setIsListOpen(false)} className="cursor-pointer bg-background border border-border w-30 h-12 rounded-b-2xl gap-1 p-4 items-center justify-start text-[18px] flex hover:bg-secondary-hover text-text">
+                                        <button onClick={() => setIsAddListOpen(false)} className="cursor-pointer bg-background border border-border w-30 h-12 rounded-b-2xl gap-1 p-4 items-center justify-start text-[18px] flex hover:bg-secondary-hover text-text">
                                             <span className="material-symbols-outlined text-2xl!">note_add</span>Files
                                         </button>
                                     </motion.div>
@@ -105,7 +116,7 @@ const Chat = () => {
                             />
 
                             <div className="hidden md:block">
-                                <button type="button" className="flex items-center justify-center hover:bg-secondary-hover h-10 w-26 rounded-full gap-1 cursor-pointer transition-all">
+                                <button className="flex items-center justify-center hover:bg-secondary-hover h-10 w-26 rounded-full gap-1 cursor-pointer transition-all">
                                     <span className="text-[20px] text-text">Gemini</span>
                                     <span className="material-symbols-outlined text-[20px]! text-text">keyboard_arrow_down</span>
                                 </button>
@@ -115,7 +126,6 @@ const Chat = () => {
                                 {input.trim() ? (
                                     <motion.button
                                         key="send"
-                                        type="button"
                                         onClick={handleSend}
                                         className="bg-accent w-9 h-9 rounded-full flex items-center justify-center cursor-pointer hover:bg-accent-hover active:bg-accent-hover"
                                         initial={{ opacity: 0, x: 20 }}
@@ -128,7 +138,6 @@ const Chat = () => {
                                 ) : (
                                     <motion.button
                                         key="mic"
-                                        type="button"
                                         className="w-9 h-9 flex items-center justify-center hover:bg-secondary-hover active:bg-secondary-hover cursor-pointer rounded-full"
                                         initial={{ opacity: 0, x: 20 }}
                                         animate={{ opacity: 1, x: 0 }}
@@ -143,6 +152,46 @@ const Chat = () => {
                     </div>
                 </div>
             </div>
+
+            {typeof document !== "undefined" &&
+                createPortal(
+                    <AnimatePresence>
+                        {activeMsg && (
+                            <motion.div
+                                key={activeMsg.id}
+                                className="fixed z-5 flex flex-col items-center justify-center"
+                                style={{ left: clampedLeft, top: clampedTop, transformOrigin: isNearRightEdge ? "top right" : "top left" }}
+                                initial={{ opacity: 0, scale: 0 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0, scale: 0 }}
+                                transition={{ duration: 0.5, ease: [0.4, 1, 0.2, 1] }}
+                            >
+                                {activeMsg.role === "user" ? (
+                                    <button
+                                        onClick={closeMessageMenu}
+                                        className="cursor-pointer bg-background border border-border w-26 h-12 rounded-t-2xl gap-1 p-4 items-center justify-start text-[18px] flex hover:bg-secondary-hover text-text"
+                                    >
+                                        <span className="material-symbols-outlined text-2xl!">edit</span>Edit
+                                    </button>
+                                ) : (
+                                    <button
+                                        onClick={closeMessageMenu}
+                                        className="cursor-pointer bg-background border border-border w-26 h-12 rounded-t-2xl gap-1 p-4 items-center justify-start text-[18px] flex hover:bg-secondary-hover text-text"
+                                    >
+                                        <span className="material-symbols-outlined text-2xl!">refresh</span>Redo
+                                    </button>
+                                )}
+                                <button
+                                    onClick={closeMessageMenu}
+                                    className="cursor-pointer bg-background border border-border w-26 h-12 rounded-b-2xl gap-1 p-4 items-center justify-start text-[18px] flex hover:bg-secondary-hover text-text"
+                                >
+                                    <span className="material-symbols-outlined text-2xl!">content_copy</span>Copy
+                                </button>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>,
+                    document.body
+                )}
         </div>
     );
 };
